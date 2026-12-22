@@ -223,3 +223,4 @@ form textarea { resize: vertical; min-height: 7.5rem; }
 #sent { white-space: normal; } #sent textarea { margin-top: .75rem; font-size: 1rem; }
 /* a last shoot with no neighbour fills the row */
 @media (min-width: 560px) { .card:nth-child(odd):last-child { grid-column: 1 / -1; } .card:nth-child(odd):last-child .frame { aspect-ratio: 2.3; } }
+.wa { display: inline-flex; align-items: center; }

@@ -8,7 +8,8 @@ const STUDIO = {
   city: "Lagos, Nigeria",
   instagram: "christone_pixels",  // username only
   email: "",                      // leave blank to hide
-  phone: ""                       // e.g. "+234 801 234 5678", leave blank to hide
+  phone: "0803 557 5187",         // shown on the site, leave blank to hide
+  whatsapp: "2348035575187"       // country code first, digits only
 };
 
 const CATEGORIES = [
@@ -165,7 +166,7 @@ const ABOUT = {
   photos: ["brown3", "4624"],
   bookingTitle: "What we cover",
   booking: ["Weddings and pre-wedding shoots, naming ceremonies, birthdays, school and corporate events, portraits, and music recordings.",
-            "To book, send a message on Instagram with the date and the place."]
+            "To book, send a WhatsApp message with the date and the place."]
 };
 
 const PROCESS = {

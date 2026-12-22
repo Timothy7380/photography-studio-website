@@ -16,32 +16,32 @@
   $("#logo").innerHTML = `<span class="mark"></span><span class="word"></span>`;
   $("#logo").setAttribute("aria-label", `${name}, home`);
   const mail = STUDIO.email && `<a href="mailto:${esc(STUDIO.email)}">${esc(STUDIO.email)}</a>`;
-  const tel = STUDIO.phone && `<a href="tel:${esc(STUDIO.phone.replace(/\s/g, ""))}">${esc(STUDIO.phone)}</a>`;
-  const ig = `https://www.instagram.com/${esc(STUDIO.instagram)}/`, dm = `https://ig.me/m/${esc(STUDIO.instagram)}`;
+  const tel = STUDIO.phone && `<a href="tel:+${esc(STUDIO.whatsapp)}">${esc(STUDIO.phone)}</a>`;
+  const ig = `https://www.instagram.com/${esc(STUDIO.instagram)}/`, wa = `https://wa.me/${esc(STUDIO.whatsapp)}`;
+  const chat = `<a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
   const insta = `<a href="${ig}">@${esc(STUDIO.instagram)}</a>`;
-  $("#menuFoot").innerHTML = `<span>${esc(STUDIO.city)}</span>${mail || insta}`;
+  $("#menuFoot").innerHTML = `<span>${esc(STUDIO.city)}</span>${mail || tel || insta}`;
   $("#foot").innerHTML = `<div class="wrap">
     <a class="cta" href="#contact"><span><span class="label">Book a shoot</span><b>Let's make some pictures</b></span>${arrow}</a>
     <div class="cols">
       <nav aria-label="Pages"><span class="label">Pages</span><a href="#work">Work</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
       <nav aria-label="Categories"><span class="label">Categories</span>${CATEGORIES.map(c => `<a href="#work-${c.id}">${esc(c.name)}</a>`).join("")}</nav>
       <address><span class="label">Studio</span>${esc(STUDIO.city)}</address>
-      <div class="contact"><span class="label">Say hello</span>${mail}${tel}${insta}</div>
+      <div class="contact"><span class="label">Say hello</span>${mail}${tel}${chat}${insta}</div>
     </div>
     <div class="end"><span>© ${new Date().getFullYear()} ${esc(name)}</span><span>${CATEGORIES.map(c => esc(c.name)).join(" · ")}</span></div></div>`;
-  $("#contactInfo").innerHTML = `<a class="big" href="${dm}">@${esc(STUDIO.instagram)}</a>
-    <dl class="lines">${mail && `<div><dt>Email</dt><dd>${mail}</dd></div>`}${tel && `<div><dt>Phone</dt><dd>${tel}</dd></div>`}<div><dt>Based in</dt><dd>${esc(STUDIO.city)}</dd></div><div><dt>We photograph and film</dt><dd>${CATEGORIES.map(c => esc(c.name)).join(", ")}</dd></div></dl>`;
+  $("#contactInfo").innerHTML = `<a class="send wa" href="${wa}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <dl class="lines">${mail && `<div><dt>Email</dt><dd>${mail}</dd></div>`}${tel && `<div><dt>Phone</dt><dd>${tel}</dd></div>`}<div><dt>Instagram</dt><dd>${insta}</dd></div><div><dt>Based in</dt><dd>${esc(STUDIO.city)}</dd></div><div><dt>We photograph and film</dt><dd>${CATEGORIES.map(c => esc(c.name)).join(", ")}</dd></div></dl>`;
   $("#f-type").innerHTML = [...CATEGORIES.map(c => c.name), "Something else"].map(n => `<option>${esc(n)}</option>`).join("");
-  /* bookings come in by Instagram message: copy the text, then open the chat */
+  /* bookings go to WhatsApp with the message already written */
   $("#enquiry").addEventListener("submit", e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    const text = `Hello Christone Pixel, my name is ${d.name}.\nShoot: ${d.type}\nDate: ${d.date || "not set yet"}${d.phone ? `\nPhone: ${d.phone}` : ""}\n\n${d.message}`;
-    const out = $("#sent"), say = ok => {
-      out.innerHTML = `${ok ? "Your message is copied." : "Copy your message below."} <a href="${dm}" target="_blank" rel="noopener">Open the Instagram chat</a> and paste it there.<textarea id="copyText" readonly rows="6" aria-label="Your message"></textarea>`;
-      $("#copyText").value = text; if (!ok) $("#copyText").select();
-    };
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say(true), () => say(false));
+    const date = d.date ? new Date(d.date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "not set yet";
+    const text = `Hello Christone Pixel, my name is ${d.name}.\nShoot: ${d.type}\nDate: ${date}${d.phone ? `\nPhone: ${d.phone}` : ""}\n\n${d.message}`;
+    const link = `${wa}?text=${encodeURIComponent(text)}`;
+    $("#sent").innerHTML = `WhatsApp should now be open with your message ready. Press send there to reach us. If it didn't open, <a href="${esc(link)}" target="_blank" rel="noopener">open the chat here</a>.`;
+    window.open(link, "_blank", "noopener");
   });
 
   /* overlays */
