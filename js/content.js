@@ -3,44 +3,98 @@
    Change the studio details here and they update on every page.
 ------------------------------------------------------------------- */
 const STUDIO = {
-  line1: "Studio",               // first line of the logo
-  line2: "Name",                 // second line of the logo
-  initials: "SN",
+  line1: "Christone",
+  line2: "Pixel",
   city: "Lagos, Nigeria",
-  email: "hello@example.com",
-  phone: "+234 000 000 0000",
-  instagram: ""                  // full link, e.g. https://instagram.com/yourstudio (blank = hidden)
+  instagram: "christone_pixels",  // username only
+  email: "",                      // leave blank to hide
+  phone: ""                       // e.g. "+234 801 234 5678", leave blank to hide
 };
 
 const CATEGORIES = [
-  { id: "couples", name: "Couples", cover: "couple", pos: "50% 21%", tall: true,
-    line: "Two people, good light, and nobody rushing them.",
+  { id: "weddings", name: "Weddings", cover: "red2", pos: "36% 4%", tall: true,
+    line: "Full colour, full family, and the look between two people.",
+    text: ["A wedding has two stories running at once: the big one everybody came for, and the small one between the couple.",
+           "We photograph both, and we film them too."] },
+  { id: "couples", name: "Couples", cover: "brown2", pos: "50% 13%", tall: true,
+    line: "Pre-wedding shoots with time to breathe.",
     text: ["The best couple pictures happen just after the pose, when someone laughs and the shoulders drop.",
-           "We keep direction light, find a patch of shade, and wait for that moment."] },
+           "In the studio or outdoors, we keep direction light and wait for that moment."] },
+  { id: "portraits", name: "Portraits", cover: "white3", pos: "50% 36%",
+    line: "One person, one backdrop, and nowhere for the light to hide.",
+    text: ["Birthdays, new jobs, new outfits, or no reason at all. A good portrait looks like you on a very good day.",
+           "Come as you are, or bring three changes of clothes."] },
   { id: "events", name: "Events", cover: "4624", pos: "50% 40%",
     line: "The programme, and everything that happens around it.",
-    text: ["An event is more than its stage. It is the queue at the door, the table someone spent all night arranging, the row that claps first.",
+    text: ["An event is more than its stage. It is the table someone spent all night arranging, and the row that claps first.",
            "We cover the full day so the pictures tell it in order."] },
-  { id: "speakers", name: "Speakers", cover: "4729", pos: "50% 30%",
-    line: "The person at the microphone, mid-thought.",
-    text: ["Anyone can photograph a person behind a lectern. The picture worth keeping is the one where they mean it.",
-           "We listen to the speech, because that is how you know when to press the shutter."] },
-  { id: "portraits", name: "Portraits", cover: "4768", pos: "50% 28%",
-    line: "One face at a time, exactly as they are.",
-    text: ["Some people arrive ready for the camera. Most need a minute, and a reason to forget about it.",
-           "We give them both."] },
-  { id: "groups", name: "Groups", cover: "4580", pos: "50% 45%",
-    line: "Everyone in the frame, and everyone awake.",
-    text: ["Team pictures and friends' pictures ask for the same thing: a little order, then a little chaos.",
-           "We take the neat one first. The one people share is usually the next."] }
+  { id: "music", name: "Music", cover: "music3", pos: "50% 22%",
+    line: "Live recordings, rehearsals, and the quiet between takes.",
+    text: ["Music sessions move fast and the lights are rarely kind. That is what makes them worth photographing.",
+           "We cover them in stills and on video."] }
 ];
 
 /* photos: [file name in /img without .jpg, short description] */
 const SHOOTS = [
-  { id: "tosin-julius", cat: "couples", title: "Tosin & Julius", note: "Couple session", pos: "50% 21%", tall: true,
+  { id: "coral-and-red", cat: "weddings", title: "Coral and red", note: "Traditional dress", pos: "50% 6%", tall: true,
+    line: "Beaded lace, a coral gele, and a man who could not stop looking.",
+    text: "Photographed outdoors against a dark wall, so the red could do the talking.",
+    photos: [["red2", "A couple in deep red traditional dress, her head on his shoulder"], ["red1", "The couple holding hands at arm's length and smiling"], ["red3", "The bride in a coral gele with the groom behind her"], ["red4", "The couple laughing face to face"]] },
+
+  { id: "shades-of-brown", cat: "couples", title: "Shades of brown", note: "Studio session", pos: "50% 13%", tall: true,
+    line: "One colour from head to toe, and all the attention on two faces.",
+    text: "Brown lace, a brown agbada and a warm backdrop, kept within a single tone.",
+    photos: [["brown2", "A couple in brown embracing with their eyes closed"], ["brown1", "The couple laughing together in the studio"], ["brown3", "The couple seated close against a brown backdrop"]] },
+
+  { id: "white-on-slate", cat: "portraits", title: "White on slate", note: "Studio portrait", pos: "50% 40%",
+    line: "A white dress, red hair, and a cool grey wall.",
+    text: "Two poses, one dress. Seated, it fills the frame. Standing, it draws a single line.",
+    photos: [["white3", "A woman with red hair seated in a flowing white dress"], ["white1", "The same woman standing with folded arms"]] },
+
+  { id: "two-blues", cat: "weddings", title: "Two blues", note: "Traditional dress", pos: "50% 8%",
+    line: "Sky and navy, with coral beads to finish.",
+    text: "Bright daylight, a green hedge, and a couple who had clearly planned their outfits together.",
+    photos: [["blue2", "A couple in blue traditional dress standing cheek to cheek"], ["blue3", "The couple embracing beside a dark blue car"]] },
+
+  { id: "studio-session", cat: "music", title: "Studio session", note: "Behind the scenes", pos: "50% 25%",
+    line: "A band, a small room, and one more take.",
+    text: "Pictures from both sides of the microphone: the performance, and the waiting.",
+    photos: [["music3", "Two musicians singing into one microphone"], ["music5", "A singer alone on stage in black and white"], ["music4", "Two men resting on a sofa in black and white"], ["music2", "Musicians talking between takes"]] },
+
+  { id: "tosin-julius", cat: "couples", title: "Tosin & Julius", note: "Outdoor session", pos: "50% 21%", tall: true,
     line: "Green suit, white lace, and a tree that did half the work.",
     text: "Photographed outdoors in soft shade, close enough to keep the attention on the two of them.",
     photos: [["couple", "A couple smiling under a leafy tree, he in a green suit, she in white lace"]] },
+
+  { id: "purple-day", cat: "weddings", title: "A day in purple", note: "Traditional wedding", pos: "50% 8%",
+    line: "Sequins, feathers, turquoise beads, and cake.",
+    text: "Follow the colour from the first gift to the last slice.",
+    photos: [["purple4", "A couple in purple standing behind their wedding cake"], ["purple2", "The groom opening a gift with the bride"], ["purple3", "The couple seated with family beside them"]] },
+
+  { id: "ink", cat: "portraits", title: "Ink", note: "Studio portrait", pos: "50% 4%",
+    line: "Dark cloth, a steady look, and a little wind.",
+    text: "It starts still and formal. Then the fabric goes up.",
+    photos: [["black1", "A woman in a dark shirt with folded arms"], ["black2", "The same woman with her long sleeve thrown into the air"], ["black4", "Seated on the studio floor in a striped outfit"]] },
+
+  { id: "peach-and-white", cat: "couples", title: "Before the big day", note: "Studio session", pos: "50% 10%",
+    line: "Two outfits, one backdrop, and plenty of laughing in between.",
+    text: "White lace first, then peach. The best frames came during the change of mood.",
+    photos: [["peach3", "A couple looking at each other, she in a peach dress"], ["peach2", "The woman leaning back and laughing in a white dress"], ["peach1", "The couple standing together in the studio"]] },
+
+  { id: "lace-and-gele", cat: "portraits", title: "Lace and gele", note: "Studio portrait", pos: "50% 22%",
+    line: "Three outfits that deserved to be photographed properly.",
+    text: "Fabric like this asks for patient light, so every thread shows.",
+    photos: [["lace1", "A smiling woman in white lace resting her chin on her hands"], ["mama1", "An elderly woman in purple lace holding a gold purse"], ["lace2", "A woman in gold lace dancing"]] },
+
+  { id: "at-the-microphone", cat: "events", title: "At the microphone", note: "On stage", pos: "50% 28%",
+    line: "Seven voices from one stage.",
+    text: "The same lectern and the same lights every time. What changes is the person.",
+    photos: [["4729", "A speaker in a purple headwrap addressing the room"], ["4752", "A speaker in a wide black hat gesturing"], ["4700", "A woman speaking into a microphone"], ["4694", "A man in a patterned cap at the lectern"], ["4755", "A woman in orange speaking on stage"], ["4724", "A speaker in a bright print dress"], ["4798", "A presenter reading at the lectern"]] },
+
+  { id: "well-dressed", cat: "portraits", title: "Well dressed", note: "Studio portrait", pos: "50% 8%",
+    line: "Kaftans, clean lines, and good posture.",
+    text: "Simple backdrops, so the cut and the colour carry the picture.",
+    photos: [["kaftan1", "A man in a royal blue kaftan pointing at the camera"], ["stripe2", "A man in a mustard outfit seated on a white block"], ["stripe1", "A man in blue against a dark green backdrop"], ["kaftan2", "A man in navy seated on a tall chair"]] },
 
   { id: "flag-off-day", cat: "events", title: "Flag-off day", note: "Training launch", pos: "50% 40%",
     line: "The opening of a 280-trainee programme in early childhood development.",
@@ -52,51 +106,26 @@ const SHOOTS = [
     text: "Faces in the crowd: concentrating, praying, taking notes, deciding what they think.",
     photos: [["4739", "Three women in the audience with their eyes closed"], ["4616", "A woman in a purple headwrap seated beside a man reading"], ["4706", "Two guests watching from the front row"], ["4636", "Women seated in the audience reading the programme"], ["4738", "Trainees with their heads bowed"], ["4648", "Guests talking among the seats"]] },
 
-  { id: "before-the-doors", cat: "events", title: "Before the doors", note: "Registration", pos: "50% 35%",
-    line: "Shirts to sort, names to write, and a queue already forming.",
-    text: "The hour before an event starts is often the one its organisers most like to remember.",
-    photos: [["4558", "Organisers sorting T-shirts at a table"], ["4560", "Guests arriving in the entrance hall"], ["4566", "Two women leaning over the registration table"], ["4570", "Setting up the registration desk by a window"], ["4583", "A woman with blonde cropped hair working on a handmade book"], ["4561", "Visitors signing in"]] },
-
-  { id: "the-learning-table", cat: "events", title: "The learning table", note: "Details", pos: "50% 50%",
-    line: "Handmade teaching aids, photographed before anyone touched them.",
-    text: "Ribbon, card, clay and paint. Small things made with care deserve a careful picture.",
-    photos: [["4693", "Handmade landform model beside a red box"], ["4690", "Pink and green ribbons on yellow card"], ["4691", "Number trays and picture cards on a green cloth"], ["4689", "A table filled with classroom materials"], ["4672", "A display board of training photographs"]] },
-
-  { id: "at-the-microphone", cat: "speakers", title: "At the microphone", note: "On stage", pos: "50% 28%",
-    line: "Seven voices from one stage.",
-    text: "The same lectern and the same lights every time. What changes is the person.",
-    photos: [["4729", "A speaker in a purple headwrap addressing the room"], ["4752", "A speaker in a wide black hat gesturing"], ["4700", "A woman speaking into a microphone"], ["4694", "A man in a patterned cap at the lectern"], ["4755", "A woman in orange speaking on stage"], ["4724", "A speaker in a bright print dress"], ["4798", "A presenter reading at the lectern"]] },
-
-  { id: "one-at-a-time", cat: "portraits", title: "One at a time", note: "Singles", pos: "50% 24%",
-    line: "Full of character, and never the same pose twice.",
-    text: "Quick portraits made between sessions, with whatever light and chair were nearby.",
-    photos: [["4803", "A woman seated with her chin on her hand"], ["4527", "A woman in orange with both arms raised"], ["4711", "A woman seated in an embroidered black top"], ["4793", "A woman standing in front of a blue banner"], ["4529", "A woman in orange with a hand on her hip"], ["4712", "A woman in a blue cap leaning on her hand"]] },
-
-  { id: "side-by-side", cat: "portraits", title: "Side by side", note: "Pairs", pos: "50% 28%",
-    line: "Colleagues, old friends, and people who just met.",
-    text: "Two people in a frame will always tell you something about each other.",
-    photos: [["4768", "Two women in glasses standing together"], ["4688", "Two women in bright blue T-shirts"], ["4776", "Two women smiling at the camera"], ["4679", "Two trainees standing close together"], ["4769", "Three guests in front of the event backdrop"]] },
-
-  { id: "the-whole-team", cat: "groups", title: "The whole team", note: "Large groups", pos: "50% 45%",
+  { id: "the-whole-team", cat: "events", title: "The whole team", note: "Large groups", pos: "50% 45%",
     line: "Three rows, one red carpet, and somebody lying down in front.",
     text: "Big groups need clear direction and a fast hand, before the back row starts talking.",
     photos: [["4580", "A large team posing on a red carpet"], ["4545", "A team in black shirts posing playfully"], ["4591", "A team in navy shirts in three rows"], ["4787", "A crowd of trainees around the event backdrop"], ["4569", "A row of women striking poses"]] },
 
-  { id: "good-company", cat: "groups", title: "Good company", note: "Small groups", pos: "50% 30%",
-    line: "The friends who find each other at every event.",
-    text: "Small groups arrange themselves. Our job is to be close by when they do.",
-    photos: [["4782", "A group of friends laughing and leaning together"], ["4546", "Four women in front of a blue backdrop"], ["4604", "Four women making hand signs"], ["4548", "Three women in black T-shirts"], ["4613", "A group standing along a stair rail"], ["4554", "Four women in shades of blue and white"]] }
+  { id: "the-learning-table", cat: "events", title: "The learning table", note: "Details", pos: "50% 50%",
+    line: "Handmade teaching aids, photographed before anyone touched them.",
+    text: "Ribbon, card, clay and paint. Small things made with care deserve a careful picture.",
+    photos: [["4693", "Handmade landform model beside a red box"], ["4690", "Pink and green ribbons on yellow card"], ["4691", "Number trays and picture cards on a green cloth"], ["4689", "A table filled with classroom materials"], ["4672", "A display board of training photographs"]] }
 ];
 
 const ABOUT = {
-  lede: "We photograph people the way their friends would describe them.",
-  text: ["We are a photography studio in " + STUDIO.city + ", working with couples, organisations, and anyone gathering people in a room.",
+  lede: "Photographs for the days you will want to talk about for years.",
+  text: ["Christone Pixel is a photography and film studio in " + STUDIO.city + ". We cover portraits, weddings, events and music, in stills and on video.",
          "Our approach is simple. Arrive before the guests, learn who matters to whom, and stay near enough to catch what happens between the planned moments.",
          "In the edit we keep colour rich and skin true. You should look like yourself, on a very good day."],
-  photos: ["4803", "4624"],
-  bookingTitle: "Where we work",
-  booking: ["Weddings and couple sessions, conferences, trainings, launches, portraits and team pictures.",
-            "Based in " + STUDIO.city + ". For work in other cities, send the date and place and we will plan it with you."]
+  photos: ["brown3", "4624"],
+  bookingTitle: "What we cover",
+  booking: ["Weddings and pre-wedding shoots, naming ceremonies, birthdays, school and corporate events, portraits, and music recordings.",
+            "To book, send a message on Instagram with the date and the place."]
 };
 
 const PROCESS = {

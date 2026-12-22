@@ -13,12 +13,13 @@
   const view = $("#view"), body = document.body;
 
   /* fixed parts */
-  $("#logo").innerHTML = `<span class="mark" aria-hidden="true">${esc(STUDIO.initials)}</span><span><span>${esc(STUDIO.line1)}</span> <span>${esc(STUDIO.line2)}</span></span>`;
+  $("#logo").innerHTML = `<span class="mark"></span><span class="word"></span>`;
   $("#logo").setAttribute("aria-label", `${name}, home`);
-  const mail = `<a href="mailto:${esc(STUDIO.email)}">${esc(STUDIO.email)}</a>`;
-  const tel = `<a href="tel:${esc(STUDIO.phone.replace(/\s/g, ""))}">${esc(STUDIO.phone)}</a>`;
-  const insta = STUDIO.instagram ? `<a href="${esc(STUDIO.instagram)}">Instagram</a>` : "";
-  $("#menuFoot").innerHTML = `<span>${esc(STUDIO.city)}</span>${mail}`;
+  const mail = STUDIO.email && `<a href="mailto:${esc(STUDIO.email)}">${esc(STUDIO.email)}</a>`;
+  const tel = STUDIO.phone && `<a href="tel:${esc(STUDIO.phone.replace(/\s/g, ""))}">${esc(STUDIO.phone)}</a>`;
+  const ig = `https://www.instagram.com/${esc(STUDIO.instagram)}/`, dm = `https://ig.me/m/${esc(STUDIO.instagram)}`;
+  const insta = `<a href="${ig}">@${esc(STUDIO.instagram)}</a>`;
+  $("#menuFoot").innerHTML = `<span>${esc(STUDIO.city)}</span>${mail || insta}`;
   $("#foot").innerHTML = `<div class="wrap">
     <a class="cta" href="#contact"><span><span class="label">Book a shoot</span><b>Let's make some pictures</b></span>${arrow}</a>
     <div class="cols">
@@ -28,15 +29,19 @@
       <div class="contact"><span class="label">Say hello</span>${mail}${tel}${insta}</div>
     </div>
     <div class="end"><span>© ${new Date().getFullYear()} ${esc(name)}</span><span>${CATEGORIES.map(c => esc(c.name)).join(" · ")}</span></div></div>`;
-  $("#contactInfo").innerHTML = `<a class="big" href="mailto:${esc(STUDIO.email)}">${esc(STUDIO.email)}</a>
-    <dl class="lines"><div><dt>Phone</dt><dd>${tel}</dd></div><div><dt>Based in</dt><dd>${esc(STUDIO.city)}</dd></div><div><dt>We photograph</dt><dd>${CATEGORIES.map(c => esc(c.name)).join(", ")}</dd></div></dl>`;
+  $("#contactInfo").innerHTML = `<a class="big" href="${dm}">@${esc(STUDIO.instagram)}</a>
+    <dl class="lines">${mail && `<div><dt>Email</dt><dd>${mail}</dd></div>`}${tel && `<div><dt>Phone</dt><dd>${tel}</dd></div>`}<div><dt>Based in</dt><dd>${esc(STUDIO.city)}</dd></div><div><dt>We photograph and film</dt><dd>${CATEGORIES.map(c => esc(c.name)).join(", ")}</dd></div></dl>`;
   $("#f-type").innerHTML = [...CATEGORIES.map(c => c.name), "Something else"].map(n => `<option>${esc(n)}</option>`).join("");
+  /* bookings come in by Instagram message: copy the text, then open the chat */
   $("#enquiry").addEventListener("submit", e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    const text = `Name: ${d.name}\nEmail: ${d.email}\nType of shoot: ${d.type}\nDate: ${d.date || "Not set"}\n\n${d.message}`;
-    location.href = `mailto:${STUDIO.email}?subject=${encodeURIComponent(d.type + " enquiry from " + d.name)}&body=${encodeURIComponent(text)}`;
-    $("#sent").textContent = `Your email app should now be open with this message. If it isn't, write to ${STUDIO.email}.`;
+    const text = `Hello Christone Pixel, my name is ${d.name}.\nShoot: ${d.type}\nDate: ${d.date || "not set yet"}${d.phone ? `\nPhone: ${d.phone}` : ""}\n\n${d.message}`;
+    const out = $("#sent"), say = ok => {
+      out.innerHTML = `${ok ? "Your message is copied." : "Copy your message below."} <a href="${dm}" target="_blank" rel="noopener">Open the Instagram chat</a> and paste it there.<textarea id="copyText" readonly rows="6" aria-label="Your message"></textarea>`;
+      $("#copyText").value = text; if (!ok) $("#copyText").select();
+    };
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say(true), () => say(false));
   });
 
   /* overlays */
@@ -60,7 +65,7 @@
   /* pages */
   const card = s => `<a class="card rv" href="#shoot-${s.id}"><div class="frame">${img(s.photos[0][0], s.photos[0][1], { pos: s.pos, lazy: 1 })}</div><div class="meta"><b>${esc(s.title)}</b><span>${esc(cat(s.cat).name)}</span></div></a>`;
   const prose = a => a.map(p => `<p>${esc(p)}</p>`).join("");
-  const mark = `<span class="mark" aria-hidden="true">${esc(STUDIO.initials)}</span>`;
+  const mark = `<span class="mark" aria-hidden="true"></span>`;
 
   const pages = {
     home: () => [name, `<section class="home" aria-label="Featured categories"><div class="slides">${CATEGORIES.map(c => `<div class="slide">${img(c.cover, "", { pos: c.pos })}</div>`).join("")}</div>
