@@ -51,6 +51,11 @@ const SHOOTS = [
     text: "Everyone else is watching the pen. She is not.",
     photos: [["registry1", "A bride in a veil looking up as she signs the marriage register beside the groom"]] },
 
+  { id: "burgundy-and-gold", cat: "weddings", title: "Burgundy and gold", note: "Traditional wedding", pos: "50% 30%",
+    line: "Pearls on the shoulder, a fan in hand, and a word before the dancing starts.",
+    text: "The quiet before the hall, the portrait together, and the embrace everyone stood up to film.",
+    photos: [["burgundy1", "A bride in burgundy and gold resting her arms on an older woman's shoulders"], ["burgundy2", "The bride standing behind the groom, who is seated in gold with a carved staff"], ["burgundy3", "The bride at a wooden door holding a beaded fan"]] },
+
   { id: "white-on-slate", cat: "portraits", title: "White on slate", note: "Studio portrait", pos: "50% 40%",
     line: "A white dress, red hair, and a cool grey wall.",
     text: "Two poses, one dress. Seated, it fills the frame. Standing, it draws a single line.",
@@ -76,6 +81,11 @@ const SHOOTS = [
     text: "Photographed outdoors in soft shade, close enough to keep the attention on the two of them.",
     photos: [["couple", "A couple smiling under a leafy tree, he in a green suit, she in white lace"]] },
 
+  { id: "patchwork", cat: "portraits", title: "Patchwork", note: "Studio portrait", pos: "50% 32%",
+    line: "Woven stripes, loose threads, and a floor that shines back.",
+    text: "Cool light on a dark backdrop, so every colour in the cloth comes forward.",
+    photos: [["black4", "A woman in a striped patchwork outfit seated on the studio floor"], ["patch2", "The woman cross-legged with her palms together and eyes closed"], ["patch3", "The woman standing and smiling in the patchwork outfit"]] },
+
   { id: "emerald", cat: "weddings", title: "Emerald", note: "Traditional dress", pos: "50% 14%",
     line: "Deep green, bright green, and two very wide smiles.",
     text: "Aso-oke, lace and white beads, with soft window light behind.",
@@ -86,15 +96,20 @@ const SHOOTS = [
     text: "Follow the colour from the first gift to the last slice.",
     photos: [["purple4", "A couple in purple standing behind their wedding cake"], ["purple2", "The groom opening a gift with the bride"], ["purple3", "The couple seated with family beside them"]] },
 
-  { id: "ink", cat: "portraits", title: "Ink", note: "Studio portrait", pos: "50% 4%",
+  { id: "ink", cat: "portraits", title: "Ink", note: "Studio portrait", pos: "50% 4%", tall: true,
     line: "Dark cloth, a steady look, and a little wind.",
     text: "It starts still and formal. Then the fabric goes up.",
-    photos: [["black1", "A woman in a dark shirt with folded arms"], ["black2", "The same woman with her long sleeve thrown into the air"], ["black4", "Seated on the studio floor in a striped outfit"]] },
+    photos: [["black1", "A woman in a dark shirt with folded arms"], ["black2", "The same woman with her long sleeve thrown into the air"], ["black5", "The same woman standing with folded arms, looking away"]] },
 
   { id: "in-black", cat: "couples", title: "In black", note: "Indoor session", pos: "50% 22%",
     line: "Black cloth, silver stones, and a quiet glance.",
     text: "A simple white room, so nothing competes with the two of them.",
     photos: [["night1", "A couple in black holding each other and exchanging a look"]] },
+
+  { id: "gold-in-daylight", cat: "couples", title: "Gold in daylight", note: "Outdoor session", pos: "50% 38%", tall: true,
+    line: "He said something. She lost it.",
+    text: "A gold lace dress, a feathered fascinator, and the kind of laugh nobody can pose.",
+    photos: [["gold1", "A woman in gold lace laughing as a man in a dark suit looks at her"]] },
 
   { id: "peach-and-white", cat: "couples", title: "Before the big day", note: "Studio session", pos: "50% 10%",
     line: "Two outfits, one backdrop, and plenty of laughing in between.",
@@ -104,7 +119,7 @@ const SHOOTS = [
   { id: "lace-and-gele", cat: "portraits", title: "Lace and gele", note: "Studio portrait", pos: "50% 22%",
     line: "Four outfits that deserved to be photographed properly.",
     text: "Fabric like this asks for patient light, so every thread shows.",
-    photos: [["lace1", "A smiling woman in white lace resting her chin on her hands"], ["mama1", "An elderly woman in purple lace holding a gold purse"], ["lace3", "A woman in white holding out the sides of her lace gown"], ["lace2", "A woman in gold lace dancing"]] },
+    photos: [["lace1", "A smiling woman in white lace resting her chin on her hands"], ["mama1", "An elderly woman in purple lace holding a gold purse"], ["lace4", "A woman in white lace seated with folded hands"], ["lace3", "A woman in white holding out the sides of her lace gown"], ["lace2", "A woman in gold lace dancing"]] },
 
   { id: "pink-and-mustard", cat: "portraits", title: "Pink and mustard", note: "Studio portrait", pos: "50% 45%",
     line: "One portrait to frame, and one to laugh about.",
